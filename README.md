@@ -1,31 +1,54 @@
-# Torre de controle — Estruturas de Dados
+# Projeto Estrutura de Dados: Simulador de Tráfego Aéreo de Aeroporto
+Projeto desenvolvido na matéria de estrutura de dados para produzir uma aplicação em C integrada com outra linguagem de programação (Java).
 
-As filas de pouso (prioridade) e decolagem (FIFO) ficam em `controller.c`.
-Há duas interfaces em Java que usam essas filas:
+## Objetivo do projeto
+Desenvolver um software para gerenciar a pista de pouso (aviões com pouco combustível ou emergência médica têm prioridade máxima). Gerenciar a pista de decolagem (aviões aguardam sua ordem padrão de saída por ordem de requisição).
 
-| Interface | Ligação com o C | Arquivos |
-|---|---|---|
-| `Torre` | API nativa do Java (FFM) | `Torre.java`, `Radar.java`, `Fila.java` |
-| `Main` | JNI | `Main.java`, `Aeroporto.java`, `Aviao.java`, `jni_bridge.c` |
+## Estruturas de dados utilizadas
+- Fila de prioridade para o pouso (lista encadeada ordenada pela prioridade: 1 = emergência, 2 = alta, 3 = normal, 4 = baixa).
+- Fila FIFO para a decolagem (o primeiro avião que pede é o primeiro que sai).
 
-Requisitos: JDK 21 (64 bits) e gcc 64 bits (MSYS2 UCRT64).
+## Estrutura do projeto no GitHub
 
-## Compilar os .java (uma vez, e sempre que mudar um .java)
+```
+Projeto-Estrutura-de-Dados/
+│
+├── README.md
+├── controller        (filas em C: aeroporto.h e controller.c)
+├── ponte             (ligação entre Java e C: Fila.java, Aeroporto.java, Aviao.java e jni_bridge.c)
+├── view              (interfaces em Java: Torre.java, Radar.java e Main.java)
+```
 
-    javac --release 21 --enable-preview *.java
+## Tecnologias
+- C (filas)
+- Java Swing (interface)
+- API nativa do Java (FFM) e JNI (ligação entre Java e C)
 
-## Rodar a interface Torre
+## Requisitos
+- JDK 21 (64 bits)
+- gcc 64 bits (MSYS2 UCRT64)
 
-    C:\msys64\ucrt64\bin\gcc.exe -shared -static -o libaeroporto.dll controller.c
-    java --enable-preview --enable-native-access=ALL-UNNAMED Torre
+## Como executar
+Na pasta do projeto, pelo PowerShell:
 
-## Rodar a interface Main
+Compilar o Java:
+```powershell
+javac --release 21 --enable-preview -d build view\*.java ponte\*.java
+```
 
-Usa a `build\aeroporto.dll` (JNI) que já está na pasta:
+Executar a interface Torre:
+```powershell
+C:\msys64\ucrt64\bin\gcc.exe -shared -static -o libaeroporto.dll controller\controller.c
+java --enable-preview --enable-native-access=ALL-UNNAMED -cp build Torre
+```
 
-    java -Djava.library.path=build Main
+Executar a interface Main (JNI):
+```powershell
+C:\msys64\ucrt64\bin\gcc.exe -shared -static -I"$env:JAVA_HOME\include" -I"$env:JAVA_HOME\include\win32" -Icontroller -o aeroporto.dll controller\controller.c ponte\jni_bridge.c
+java -Djava.library.path=. -cp build Main
+```
 
-Se mudar o `controller.c` ou o `jni_bridge.c`, gere essa DLL de novo
-(`JAVA_HOME` precisa apontar para a pasta do JDK):
-
-    C:\msys64\ucrt64\bin\gcc.exe -shared -static -I"$env:JAVA_HOME\include" -I"$env:JAVA_HOME\include\win32" -o build\aeroporto.dll controller.c jni_bridge.c
+## Como usar a interface Torre
+- Criar um avião pelo formulário (chegada ou partida).
+- Arrastar a primeira tira da fila até a pista para autorizar o pouso ou a decolagem.
+- Cores: verde (normal), âmbar (atenção) e vermelho (emergência ou combustível baixo).
