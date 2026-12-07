@@ -49,12 +49,6 @@ javac --release 21 --enable-preview *.java
 ```
 Os avisos `Note: Fila.java uses preview features` são normais, não são erro.
 
-Executar a interface Torre:
-```powershell
-C:\msys64\ucrt64\bin\gcc.exe -shared -static -o libaeroporto.dll controller.c
-java --enable-preview --enable-native-access=ALL-UNNAMED Torre
-```
-
 Executar a interface Main (JNI):
 ```powershell
 New-Item -ItemType Directory -Force build | Out-Null
