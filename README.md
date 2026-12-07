@@ -26,9 +26,6 @@ Estruturas de Dados/
 ├── Radar.java        (radar em Swing: desenha a pista 09, os anéis de distância e os aviões da fila de pouso, com etiquetas que podem ser arrastadas)
 └── README.md
 ```
-
-O `Radar.java` vem de uma interface que não faz parte deste projeto e por isso não compila sozinho. A `Main` não usa esse arquivo: ela desenha o radar dentro do próprio `Main.java`.
-
 A DLL e os `.class` são gerados na compilação e não vão para o Git (`.gitignore`).
 
 ## Tecnologias
