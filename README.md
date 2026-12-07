@@ -66,6 +66,7 @@ Gere a DLL de novo sempre que mudar o `controller.c`, o `aeroporto.h` ou o `jni_
 - Preencher o código, o modelo, a prioridade (1 = emergência médica) e o combustível. O botão "Gerar dados" preenche tudo com um voo aleatório.
 - "Solicitar pouso" entra na fila de pouso e "Solicitar decolagem" entra na fila de decolagem.
 - "Autorizar pouso" e "Autorizar decolagem" tiram o primeiro avião da fila correspondente.
+- Código repetido não é aceito: se o código já estiver na fila de pouso ou na de decolagem (maiúsculas e minúsculas contam como iguais), a tela mostra o erro e o avião não entra. Depois que o avião sai da fila, o código pode ser usado de novo. O `controller.c` também recusa código repetido dentro de cada fila.
 - A emergência médica aparece como `MED` na ficha e no radar, e combustível abaixo de 500 aparece como `MIN FUEL`. Todas as ações ficam no registro, com o horário de Brasília.
 
 ## Problemas comuns
