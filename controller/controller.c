@@ -1,4 +1,25 @@
+#include <ctype.h>
 #include "aeroporto.h"
+
+// ---------------------------------------
+// Trava contra codigo repetido na mesma fila (ignora maiusculas/minusculas)
+// ---------------------------------------
+
+static int codigo_igual(const char* a, const char* b){
+    while (*a != '\0' && *b != '\0'){
+        if (toupper((unsigned char)*a) != toupper((unsigned char)*b)) return 0;
+        a++;
+        b++;
+    }
+    return *a == *b;
+}
+
+static int codigo_na_fila(Fila* fila, const char* codigo){
+    for (Elemento* aux = fila->head; aux != NULL; aux = aux->prox){
+        if (codigo_igual(aux->aviao.codigo, codigo)) return 1;
+    }
+    return 0;
+}
 
 // ---------------------------------------
 // Fila de Prioridade (Pouso)
@@ -21,6 +42,7 @@ int inserir_pouso(Fila* fila, Aviao novo_aviao){
         novo_aviao.combustivel < 0){
         return 0;
     }
+    if (codigo_na_fila(fila, novo_aviao.codigo)) return 0;   // codigo repetido
 
     Elemento* no = (Elemento*) malloc(sizeof(Elemento));
     if (no == NULL) return 0;
@@ -135,6 +157,7 @@ Fila* criar_fila_decolagem(){
 
 int inserir_decolagem(Fila* fila, Aviao novo_aviao){
     if (fila == NULL || novo_aviao.codigo[0] == '\0') return 0;
+    if (codigo_na_fila(fila, novo_aviao.codigo)) return 0;   // codigo repetido
 
     Elemento* no = (Elemento*) malloc(sizeof(Elemento));
     if (no == NULL) return 0;
