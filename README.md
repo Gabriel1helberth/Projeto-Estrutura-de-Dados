@@ -59,12 +59,6 @@ As aspas em `-Djava.library.path` são obrigatórias no PowerShell, sem elas ele
 
 Gere a DLL de novo sempre que mudar o `controller.c`, o `aeroporto.h` ou o `jni_bridge.c`.
 
-## Como usar a interface Torre
-- Criar um avião pelo formulário: escolher chegada ou partida, informar o indicativo, o tipo e (na chegada) a prioridade e o combustível em % (0 a 100).
-- Arrastar a primeira tira da fila até a pista para autorizar o pouso ou a decolagem. Só a primeira pode ser autorizada, porque o C sempre remove o primeiro da fila. A pista fica ocupada por 4 segundos.
-- Os botões da esquerda (ANÉIS, SOLO e ETIQUETA) escondem ou mostram partes do radar, e as etiquetas dos aviões podem ser arrastadas.
-- Cores: verde (normal), âmbar (atenção) e vermelho (emergência médica ou combustível de 10% ou menos). Os alertas aparecem no rodapé.
-
 ## Como usar a interface Main
 - Preencher o código, o modelo, a prioridade (1 = emergência médica) e o combustível. O botão "Gerar dados" preenche tudo com um voo aleatório.
 - "Solicitar pouso" entra na fila de pouso e "Solicitar decolagem" entra na fila de decolagem.
