@@ -5,7 +5,7 @@
 typedef struct Aviao{
     char codigo[20];
     char modelo[40];
-    int prioridade;
+    int prioridade;          // 1 = emergencia medica (sempre primeiro), maior numero = menos urgente
     int combustivel;
 } Aviao;
 

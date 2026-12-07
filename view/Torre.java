@@ -50,7 +50,7 @@ public class Torre {
     static final Color ATENCAO = new Color(0xe3ad48); // atenção
     static final Color PERIGO = new Color(0xe5534b);  // perigo
 
-    static final String[] CATEGORIA = {"", "EMG", "ALTA", "NORM", "BAIXA"};
+    static final String[] CATEGORIA = {"", "MED", "ALTA", "NORM", "BAIXA"}; // MED = emergência médica (1)
 
     static Color nivel(Fila.Aviao a) {
         if (a.prioridade() == 1 || a.combustivel() <= 10) return PERIGO;
@@ -180,7 +180,7 @@ public class Torre {
 
         boolean[] chegada = {true};
         int[] prioridade = {3};
-        JPanel prioridades = segmentado(new String[] {"EMG", "ALTA", "NORM", "BAIXA"}, 2, i -> prioridade[0] = i + 1);
+        JPanel prioridades = segmentado(new String[] {"MED", "ALTA", "NORM", "BAIXA"}, 2, i -> prioridade[0] = i + 1);
         JPanel tipo = segmentado(new String[] {"CHEGADA", "PARTIDA"}, 0, i -> {
             chegada[0] = i == 0;
             prioridades.setVisible(chegada[0]);
